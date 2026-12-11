@@ -82,5 +82,5 @@ Tools a `just` recipe fetches from the network are pinned to an exact version: `
 
 ## Review
 
-- Findings carry a severity: **High** (bug, data loss, security), **Medium** (maintainability, missing test), **Low** (nit). The [`standards-reviewer`](../.claude/agents/standards-reviewer.md) applies it, and [`/code-review`](../.agents/skills/code-review/SKILL.md) runs it.
+- Findings carry a severity: **High** (bug, data loss, security), **Medium** (maintainability, missing test), **Low** (nit). [`/code-review`](../.agents/skills/code-review/SKILL.md) applies it in its Standards pass.
 - Every review states its security findings, or that it saw none.
