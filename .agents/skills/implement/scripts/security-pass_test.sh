@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks the security pass: the `to-spec` template carries a Threat Model
 # section (trust boundaries, assets, one STRIDE pass), `/implement`'s
-# pre-mortem draws from it, `/implement` runs `/security-review` on a diff that
+# pre-mortem (up to three failures, each a test or Merge Danger line) draws
+# from it first, `/implement` runs `/security-review` on a diff that
 # touches a sensitive area (language security skill as the fallback), and its
 # findings are fixed or land in Merge Danger. Both local changes are recorded
 # in VENDORED.md so they survive an upstream refresh.
@@ -14,9 +15,9 @@ to_spec="$root/.agents/skills/to-spec/SKILL.md"
 vendored="$root/.agents/skills/VENDORED.md"
 fail=0
 
-# step <n>: the text of numbered step n in implement's SKILL.md, continuation
-# lines included.
-step() { awk -v n="$1" '$0 ~ "^"n"\\. " {on = 1; print; next} on && /^[0-9]+\. / {exit} on' "$implement"; }
+# step <label>: the text of the numbered step in implement's SKILL.md whose
+# bold label is <label>, continuation lines included. Empty when no step has it.
+step() { awk -v l="**$1**" 'index($0, l) && /^[0-9]+\. / {on = 1; print; next} on && /^[0-9]+\. / {exit} on' "$implement"; }
 
 # has <name> <text> <pattern...>: every pattern occurs in text, ignoring case.
 has() {
@@ -28,7 +29,8 @@ has() {
 }
 
 # The review is conditional on the diff, and unfixed findings reach the PR.
-review=$(step 6)
+review=$(step Review)
+[[ -n $review ]] || { echo "✗ implement: no numbered **Review** step"; fail=1; }
 has "implement Review step" "$review" \
   '/security-review' '\bauth' 'input parsing' 'serialization' 'SQL' '\bexec\b' \
   'secrets' 'file paths' 'network' 'golang-security' \
@@ -37,8 +39,18 @@ has "implement Review step" "$review" \
   'for Python[^;]*manual pass' \
   'security finding left unfixed goes into the PR.s Merge Danger'
 
-has "implement Pre-mortem step" "$(step 3)" \
-  'Pre-mortem' 'when the spec has a Threat Model section, draw the security failures from its threats'
+# The pre-mortem is an outcome: up to three production failures, security and
+# privacy among them, drawn from the Threat Model first, each a test or Merge
+# Danger line. It comes before Build, so the failures shape the tests.
+premortem=$(step Pre-mortem)
+[[ -n $premortem ]] || { echo "✗ implement: no numbered **Pre-mortem** step"; fail=1; }
+has "implement Pre-mortem step" "$premortem" \
+  'at most three ways this change fails in production' 'security and privacy' \
+  'when the spec has a Threat Model section, draw the security failures from its threats first' \
+  'test or [^.]*Merge Danger'
+labels=$(grep -oE '^[0-9]+\. \*\*[A-Za-z -]+\*\*' "$implement" | sed -E 's/^[0-9]+\. //' | tr '\n' '|')
+[[ $labels == *'**Pre-mortem**|**Build**|'*'**Review**|'* ]] ||
+  { echo "✗ implement: step order is '$labels', want Pre-mortem before Build before Review"; fail=1; }
 
 # template: the spec template between the <spec-template> tags.
 template=$(awk '/^<spec-template>$/ {on = 1; next} /^<\/spec-template>$/ {exit} on' "$to_spec")
