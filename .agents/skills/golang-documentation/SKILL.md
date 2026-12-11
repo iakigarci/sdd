@@ -82,7 +82,7 @@ Every Go project needs these (ordered by priority):
 | Item | Required | Library | Application |
 | --- | --- | --- | --- |
 | Doc comments on exported functions | Yes | Yes | Yes |
-| Package comment (`// Package foo...`) — MUST exist | Yes | Yes | Yes |
+| Package comment (`// Package foo...`) — must exist | Yes | Yes | Yes |
 | README.md | Yes | Yes | Yes |
 | LICENSE | Yes | Yes | Yes |
 | Getting started / installation | Yes | Yes | Yes |
@@ -107,7 +107,7 @@ When documenting a large codebase with many packages, use up to 5 parallel sub-a
 
 ## Step 3: Function & Method Doc Comments
 
-Every exported function and method MUST have a doc comment. Document complex internal functions too. Skip test functions.
+Every exported function and method must have a doc comment. Document complex internal functions too. Skip test functions.
 
 The comment starts with the function name and a verb phrase. Focus on **why** and **when**, not restating what the code already shows. The code tells you _what_ happens — the comment should explain _why_ it exists, _when_ to use it, _what constraints_ apply, and _what can go wrong_. Include parameters, return values, error cases, and a usage example:
 

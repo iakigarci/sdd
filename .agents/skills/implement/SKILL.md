@@ -12,7 +12,7 @@ Implement the work described by the user in the spec or tickets.
 1. **Restate** the acceptance criteria as a numbered list, each one concrete and observable (example input → output). Anything the spec leaves open becomes `ASSUMP-#`: keep them few, and each ends up backed by a test or marked `TODO(ASSUMP-#)` at the seam in code. Beside each `ASSUMP-#`, list the test seam it goes through (the function, handler or interface a test enters by). Pause for the user only when a seam crosses a public API or persistence boundary; otherwise go on.
 2. **Check necessity**: where existing code already meets a criterion, say so and limit that criterion to tests or docs.
 3. **Pre-mortem**: at most three ways this change fails in production, security and privacy included where relevant; when the spec has a Threat Model section, draw the security failures from its threats first. Each becomes a test or a line in the PR's Merge Danger.
-4. **Build** with /tdd where possible, at pre-agreed seams. Run `just lint` and single test files regularly, and `just check` once at the end.
+4. **Build** with /tdd where possible, at pre-agreed seams, and run `just check` once at the end.
 5. **Verify**: done means `just check` passed in this session and every criterion and `ASSUMP-#` maps to a passing test. Record the mapping, which becomes the PR's Evidence:
 
    | Criterion | Test | Result |

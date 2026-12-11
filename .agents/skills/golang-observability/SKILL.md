@@ -39,11 +39,11 @@ When using observability libraries (Prometheus client, OpenTelemetry SDK, vendor
 
 ## Best Practices Summary
 
-1. **Use structured logging** with `log/slog` — production services MUST emit structured logs (JSON), not freeform strings
+1. **Use structured logging** with `log/slog` — production services must emit structured logs (JSON), not freeform strings
 2. **Choose the right log level** — Debug for development, Info for normal operations, Warn for degraded states, Error for failures requiring attention
 3. **Log with context** — use `slog.InfoContext(ctx, ...)` to correlate logs with traces
-4. **Prefer Histogram over Summary** for latency metrics — Histograms support server-side aggregation and percentile queries. Every HTTP endpoint MUST have latency and error rate metrics.
-5. **Keep label cardinality low** in Prometheus — NEVER use unbounded values (user IDs, full URLs) as label values
+4. **Prefer Histogram over Summary** for latency metrics — Histograms support server-side aggregation and percentile queries. Every HTTP endpoint must have latency and error rate metrics.
+5. **Keep label cardinality low** in Prometheus — never use unbounded values (user IDs, full URLs) as label values
 6. **Track percentiles** (P50, P90, P99, P99.9) using Histograms + `histogram_quantile()` in PromQL
 7. **Set up OpenTelemetry tracing on new projects** — configure the TracerProvider early, then add spans everywhere
 8. **Add spans to every meaningful operation** — service methods, DB queries, external API calls, message queue operations
@@ -148,7 +148,7 @@ If the project currently uses `zap`, `logrus`, or `zerolog`, migrate to `log/slo
 A feature is not production-ready until it is observable. Before marking a feature as done, verify:
 
 - [ ] **Metrics declared** — counters for operations/errors, histograms for latencies, gauges for saturation. Each metric var has PromQL queries and alert rules as comments above its declaration.
-- [ ] **Logging is proper** — structured key-value pairs with `slog`, context variants used (`slog.InfoContext`), no PII in logs, errors MUST be either logged OR returned (NEVER both).
+- [ ] **Logging is proper** — structured key-value pairs with `slog`, context variants used (`slog.InfoContext`), no PII in logs, errors must be either logged OR returned (never both).
 - [ ] **Spans created** — every service method, DB query, and external API call has a span with relevant attributes, errors recorded with `span.RecordError()`.
 - [ ] **Dashboards and alerts exist** — the PromQL from your metric comments is wired into Grafana dashboards and Prometheus alerting rules. Ready-to-use alert rules for common infrastructure dependencies are available at [awesome-prometheus-alerts](https://samber.github.io/awesome-prometheus-alerts/).
 - [ ] **RUM events tracked** — key business events tracked server-side (PostHog/Segment), identity key is `user_id` (not email), consent checked before tracking.
