@@ -35,7 +35,7 @@ The agent chain is in [AGENTS.md → Workflow](AGENTS.md#workflow). The tracks a
 - [`SPEC.md`](SPEC.md): product scope ([rule](AGENTS.md#stack)).
 - [`docs/`](docs/): standards ([rule](docs/CODING_STANDARDS.md)), [workflow](docs/workflow.md), [agent config](docs/agents/).
 - [`.agents/skills/`](.agents/skills/): skills ([listing](.agents/skills/VENDORED.md)).
-- [`.claude/`](.claude/): reviewer agents, hooks ([rule](docs/CODING_STANDARDS.md#branches-and-pull-requests)).
+- [`.claude/`](.claude/): spec reviewer agent, hooks ([rule](docs/CODING_STANDARDS.md#branches-and-pull-requests)).
 - [`templates/`](templates/): per-language project files.
 - [`scripts/`](scripts/), [`justfile`](justfile): gates ([rule](docs/CODING_STANDARDS.md)).
 - [`.github/`](.github/): PR template, CI, rulesets ([rule](docs/CODING_STANDARDS.md#branches-and-pull-requests)).
