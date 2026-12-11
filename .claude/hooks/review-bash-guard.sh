@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook for the read-only reviewer agents (.claude/agents/*-reviewer.md).
+# PreToolUse hook for the read-only spec-reviewer agent (.claude/agents/spec-reviewer.md).
 # Allows only `git diff|log|show|rev-parse` and `gh issue view`, optionally
 # behind `rtk`. Exit 0 allows the call; exit 2 denies it, with stderr as the
 # reason. Anything it cannot parse is denied.

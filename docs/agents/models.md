@@ -6,14 +6,14 @@ Each workflow step runs on the model below. Judgement-heavy steps (interviews, t
 |---|---|
 | Opus | `/grill-with-docs`, `/to-tickets`, `/diagnosing-bugs`, `/improve-codebase-architecture`, `/close-epic`, spec review (`spec-reviewer` agent), hotfix diagnosis |
 | Opus/Sonnet | `/to-spec`: the model of the session it follows, Opus straight after a grill |
-| Sonnet | `/implement`, `/tdd`, standards review (`standards-reviewer` agent), `/handoff`, hotfix fix |
+| Sonnet | `/implement`, `/tdd`, standards review (`/code-review`, in the session), `/handoff`, hotfix fix |
 
 ## How each step gets its model
 
 - **Session default**: `.claude/settings.json` sets `"model": "sonnet"`. Your own `.claude/settings.local.json` or `/model` overrides it.
 - **Single-turn skills** pin their model in frontmatter: `handoff` (`sonnet`), `to-spec` (`inherit`).
 - **Multi-turn skills** cannot be pinned and open with "Run under `/model opus`": `grill-with-docs`, `to-tickets` (it quizzes you until you approve the breakdown), `diagnosing-bugs`, `improve-codebase-architecture`, `close-epic` (it stops for your confirmation before writing). Switch back with `/model sonnet` afterwards.
-- **Reviewer agents** pin their model in `.claude/agents/`: `spec-reviewer` (`opus`), `standards-reviewer` (`sonnet`).
+- **Reviewer agent**: `spec-reviewer` pins `opus` in `.claude/agents/`; `/code-review` runs the standards review itself on the session model.
 - **PR body**: the [`pr` skill](../../.agents/skills/pr/SKILL.md) pins no model and runs in the calling session, which already holds the issue and evidence. It returns the title and body as text; `/implement` opens the PR itself.
 
 ## Caveat: `model:` lasts one turn

@@ -6,12 +6,14 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
+Steps 1 to 3 are outcomes, reached however suits the ticket: each must exist before Build, and each ends up in the PR.
+
 **Escalate** a hard ticket to Opus: stop and ask the user to rerun `/implement` under `/model opus` when the restated criteria need more than three `ASSUMP-#`, the change touches concurrency, auth, crypto or a data migration, or the same test stays red after two root-cause attempts. This skill pins no model, so the escalation covers the whole turn (`docs/agents/models.md`); say in the PR's Merge Danger that the Spec review then shares the implementer's model.
 
 0. **Gate**: read the ticket's labels (`gh issue view <n> --json labels`). Without `ready-for-agent`, refuse: stop and say: "Ticket #<n> has no `ready-for-agent` label, so a person has not approved it for implementation. Add the label after reading it, then rerun `/implement`." Do not start the work. (`docs/workflow.md`, Human checkpoint.)
-1. **Restate** the acceptance criteria as a numbered list, each one concrete and observable (example input → output). Anything the spec leaves open becomes `ASSUMP-#`: keep them few, and each ends up backed by a test or marked `TODO(ASSUMP-#)` at the seam in code. Beside each `ASSUMP-#`, list the test seam it goes through (the function, handler or interface a test enters by). Pause for the user only when a seam crosses a public API or persistence boundary; otherwise go on.
-2. **Check necessity**: where existing code already meets a criterion, say so and limit that criterion to tests or docs.
-3. **Pre-mortem**: at most three ways this change fails in production, security and privacy included where relevant; when the spec has a Threat Model section, draw the security failures from its threats first. Each becomes a test or a line in the PR's Merge Danger.
+1. **Criteria**: the acceptance criteria as a numbered list, each one concrete and observable (example input → output), so a test can show it is met. Anything the spec leaves open becomes `ASSUMP-#`: keep them few, and each ends up backed by a test or marked `TODO(ASSUMP-#)` at the seam in code. Beside each `ASSUMP-#`, list the test seam it goes through (the function, handler or interface a test enters by). Pause for the user only when a seam crosses a public API or persistence boundary; otherwise go on.
+2. **Necessity**: the criteria existing code already meets, named, with the work on each limited to tests or docs.
+3. **Pre-mortem**: at most three ways this change fails in production, security and privacy failures included where relevant; when the spec has a Threat Model section, draw the security failures from its threats first. Each one is covered by a test or stated as a line in the PR's Merge Danger.
 4. **Build** with /tdd where possible, at pre-agreed seams, and run `just check` once at the end.
 5. **Verify**: done means `just check` passed in this session and every criterion and `ASSUMP-#` maps to a passing test. Record the mapping, which becomes the PR's Evidence:
 
