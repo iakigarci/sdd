@@ -38,6 +38,7 @@ For a production regression.
 ## Parallel tickets
 
 - Run 2 or 3 unblocked tickets at once, only when they touch separate areas.
+- `/implement-parallel <n> <n> [<n>]` runs them from one session: one background agent per ticket in its own worktree, ending with the merge order.
 - Each runs in its own worktree session, branched from a fresh `main`.
 - Merge them one at a time. Every branch after the first merges `main` before its PR is ready.
 - No stacked PRs: no branch is based on another open PR's branch.
