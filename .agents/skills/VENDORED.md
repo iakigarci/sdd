@@ -10,7 +10,7 @@ Local changes by skill:
 
 - `implement`: ticket gate on `ready-for-agent`; restates criteria; `ASSUMP-#` beside test seams (pause only at public API or persistence boundaries); pre-mortem drawing security failures from the Threat Model; `/security-review` pass (language security skill as fallback, manual for Python) with unfixed findings in Merge Danger; criteria → test evidence table; `just check` gate; review against `main`; pins no model and names `/model opus` escalation; ships as a squash-merged PR and passes the issue and evidence to the `pr` fork. Step 4 drops the "run `just lint` and single test files regularly" coaching.
 - `pr`: `Review findings` evidence line (`scripts/pr-metrics.sh` reads it); squash-merge framing, Conventional Commit title, `Changes` bullets and evidence table; the body opens with `Closes #` as its first line, then `Part of #`; runs as a fork with `model: haiku`, takes inputs from `$ARGUMENTS` and returns text. Its body template is the one PR template ([`pr/SKILL.md`](pr/SKILL.md)); `/implement`, `docs/agents/models.md` and `USAGE.md` link to it.
-- `to-spec`: never applies `ready-for-agent`; Threat Model section in the template; `model: inherit`; description trimmed (always-loaded context). Plain-voice wording (no "Do NOT", "A LONG", "extremely extensive"); the user-stories line says why the list must be complete.
+- `to-spec`: never applies `ready-for-agent`; Threat Model section in the template; `model: inherit`; description trimmed (always-loaded context). Plain-voice wording (no "Do NOT", "A LONG", "extremely extensive"); the user-stories line says why the list must be complete; the seam check is one confirmation of the sketch, not an interview.
 - `to-tickets`: never applies `ready-for-agent`; opens with "Run under `/model opus`"; description trimmed (always-loaded context). Plain-voice slice rules; the parent-issue rule says `/close-epic` owns the parent.
 - `code-review`: standards sources include `docs/standards/` and ADRs; severity and Security line; findings-only sub-agent briefs (no word cap); Standards axis run in the calling session with the brief and smell baseline in the skill; Spec axis as a named agent in `.claude/agents/` (read-only via `review-bash-guard.sh`, no project instructions, given only the fixed point and spec reference), checked by `scripts/check-independence.sh`; one generic sub-agent as fallback; description trimmed (always-loaded context).
 - `handoff`: pins `model: sonnet`.
@@ -18,7 +18,8 @@ Local changes by skill:
 - `codebase-design`: description trimmed (always-loaded context); no other local changes.
 - `grilling`: description trimmed (always-loaded context); small fact lookups are done directly, with a sub-agent only for wide ones.
 - `domain-modeling`: ADR offer condition 4, "Not ephemeral" (the reason is more than "not worth it right now" or self-evident), in "Offer ADRs sparingly".
-- `tdd`, `writing-for-agents`: no local changes.
+- `tdd`: tests at seams a calling workflow (`/implement`, a spec's Testing Decisions) already agreed without asking again; standalone use still confirms seams with the user.
+- `writing-for-agents`: no local changes.
 
 grilling, domain-modeling, grill-with-docs, to-spec, to-tickets, implement, tdd, codebase-design, code-review, pr, diagnosing-bugs, improve-codebase-architecture, handoff, writing-for-agents
 
