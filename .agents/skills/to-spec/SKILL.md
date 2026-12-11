@@ -15,7 +15,7 @@ The issue tracker should have been provided to you. If not, tell the user to wri
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Check with the user that these seams match their expectations.
+Show the user the seam sketch and ask once whether it matches their expectations. This is one confirmation of the sketch, not an interview: the build tests at these seams without asking again, so they get their one check here.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Do not apply `ready-for-agent`: the user adds it after reading (`docs/workflow.md`, Human checkpoint).
 
