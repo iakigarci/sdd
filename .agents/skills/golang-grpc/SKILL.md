@@ -190,7 +190,7 @@ Use `bufconn` for in-memory connections that exercise the full gRPC stack (seria
 
 ## Security
 
-- TLS MUST be enabled in production — credentials travel in metadata
+- TLS must be enabled in production — credentials travel in metadata
 - For service-to-service auth, use mTLS or delegate to a service mesh (Istio, Linkerd)
 - For user auth, implement `credentials.PerRPCCredentials` and validate tokens in an auth interceptor
 - Reflection SHOULD be disabled in production to prevent API discovery

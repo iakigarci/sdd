@@ -33,7 +33,7 @@ When ignoring a rule, add a comment to the code.
 
 ## Line Length & Breaking
 
-No rigid line limit, but lines beyond ~120 characters MUST be broken. Break at **semantic boundaries**, not arbitrary column counts. Function calls with 4+ arguments MUST use one argument per line — even when the prompt asks for single-line code:
+No rigid line limit, but lines beyond ~120 characters must be broken. Break at **semantic boundaries**, not arbitrary column counts. Function calls with 4+ arguments must use one argument per line — even when the prompt asks for single-line code:
 
 ```go
 // Good — each argument on its own line, closing paren separate
@@ -63,7 +63,7 @@ var buf bytes.Buffer       // zero value is ready to use
 
 ### Slice & Map Initialization
 
-Slices and maps MUST be initialized explicitly, never nil. Nil maps panic on write; nil slices serialize to `null` in JSON (vs `[]` for empty slices), surprising API consumers.
+Slices and maps must be initialized explicitly, never nil. Nil maps panic on write; nil slices serialize to `null` in JSON (vs `[]` for empty slices), surprising API consumers.
 
 ```go
 users := []User{}                       // always initialized
@@ -76,7 +76,7 @@ Do not preallocate speculatively — `make([]T, 0, 1000)` wastes memory when the
 
 ### Composite Literals
 
-Composite literals MUST use field names — positional fields break when the type adds or reorders fields:
+Composite literals must use field names — positional fields break when the type adds or reorders fields:
 
 ```go
 srv := &http.Server{
@@ -90,7 +90,7 @@ srv := &http.Server{
 
 ### Reduce Nesting
 
-Errors and edge cases MUST be handled first (early return). Keep the happy path at minimal indentation:
+Errors and edge cases must be handled first (early return). Keep the happy path at minimal indentation:
 
 ```go
 func process(data []byte) (*Result, error) {
@@ -109,7 +109,7 @@ func process(data []byte) (*Result, error) {
 
 ### Eliminate Unnecessary `else`
 
-When the `if` body ends with `return`/`break`/`continue`, the `else` MUST be dropped. Use default-then-override for simple assignments — assign a default, then override with independent conditions or a `switch`:
+When the `if` body ends with `return`/`break`/`continue`, the `else` must be dropped. Use default-then-override for simple assignments — assign a default, then override with independent conditions or a `switch`:
 
 ```go
 // Good — default-then-override with switch (cleanest for mutually exclusive overrides)
@@ -133,7 +133,7 @@ if debug {
 
 ### Complex Conditions & Init Scope
 
-When an `if` condition has 3+ operands, MUST extract into named booleans — a wall of `||` is unreadable and hides business logic. Keep expensive checks inline for short-circuit benefit. [Details](./references/details.md)
+When an `if` condition has 3+ operands, must extract into named booleans — a wall of `||` is unreadable and hides business logic. Keep expensive checks inline for short-circuit benefit. [Details](./references/details.md)
 
 ```go
 // Good — named booleans make intent clear

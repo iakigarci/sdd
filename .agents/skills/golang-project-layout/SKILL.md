@@ -50,7 +50,7 @@ For applications (services, APIs, workers), follow [12-Factor App](https://12fac
 
 Your module path in `go.mod` should:
 
-- **MUST match your repository URL**: `github.com/username/project-name`
+- **Must match your repository URL**: `github.com/username/project-name`
 - **Use lowercase only**: `github.com/you/my-app` (not `MyApp`)
 - **Use hyphens for multi-word**: `user-auth` not `user_auth` or `userAuth`
 - **Be semantic**: Name should clearly express purpose
@@ -70,7 +70,7 @@ module utils
 
 ### Package Naming
 
-Packages MUST be lowercase, singular, and match their directory name. → See `samber/cc-skills-golang@golang-naming` skill for complete package naming conventions and examples.
+Packages must be lowercase, singular, and match their directory name. → See `samber/cc-skills-golang@golang-naming` skill for complete package naming conventions and examples.
 
 ## Directory Layout
 

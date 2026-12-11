@@ -26,7 +26,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first.
 
-Then spawn a sub-agent to walk the codebase. Don't follow rigid heuristics; explore organically and note where you experience friction:
+Then walk the codebase: yourself when the scoped area is a handful of files, or through a sub-agent when it is wide enough that the walk would fill your context, asking it for the friction points and their files, not a file-by-file summary. Don't follow rigid heuristics; explore organically and note where you experience friction:
 
 - Where does understanding one concept require bouncing between many small modules?
 - Where are modules **shallow** ([definition](../codebase-design/SKILL.md))?

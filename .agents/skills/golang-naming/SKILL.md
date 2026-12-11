@@ -23,7 +23,7 @@ paths:
 
 # Go Naming Conventions
 
-Go favors short, readable names. Capitalization controls visibility — uppercase is exported, lowercase is unexported. All identifiers MUST use MixedCaps, NEVER underscores.
+Go favors short, readable names. Capitalization controls visibility — uppercase is exported, lowercase is unexported. All identifiers must use MixedCaps, never underscores.
 
 > "Clear is better than clever." — Go Proverbs
 >
@@ -62,7 +62,7 @@ To ignore a rule, just add a comment to the code.
 
 ## MixedCaps
 
-All Go identifiers MUST use `MixedCaps` (or `mixedCaps`). NEVER use underscores in identifiers — the only exceptions are test function subcases (`TestFoo_InvalidInput`), generated code, and OS/cgo interop. This is load-bearing, not cosmetic — Go's export mechanism relies on capitalization, and tooling assumes MixedCaps throughout.
+All Go identifiers must use `MixedCaps` (or `mixedCaps`). Never use underscores in identifiers — the only exceptions are test function subcases (`TestFoo_InvalidInput`), generated code, and OS/cgo interop. This is load-bearing, not cosmetic — Go's export mechanism relies on capitalization, and tooling assumes MixedCaps throughout.
 
 ```go
 // ✓ Good
@@ -78,7 +78,7 @@ kMaxBufferSize    // Hungarian notation
 
 ## Avoid Stuttering
 
-Go call sites always include the package name, so repeating it in the identifier wastes the reader's time — `http.HTTPClient` forces parsing "HTTP" twice. A name MUST NOT repeat information already present in the package name, type name, or surrounding context.
+Go call sites always include the package name, so repeating it in the identifier wastes the reader's time — `http.HTTPClient` forces parsing "HTTP" twice. A name must not repeat information already present in the package name, type name, or surrounding context.
 
 ```go
 // Good — clean at the call site
@@ -103,7 +103,7 @@ These conventions are correct but non-obvious — they are the most common sourc
 
 **Constructor naming:** When a package exports a single primary type, the constructor is `New()`, not `NewTypeName()`. This avoids stuttering — callers write `apiclient.New()` not `apiclient.NewClient()`. Use `NewTypeName()` only when a package has multiple constructible types (like `http.NewRequest`, `http.NewServeMux`).
 
-**Boolean struct fields:** Unexported boolean fields MUST use `is`/`has`/`can` prefix — `isConnected`, `hasPermission`, not bare `connected` or `permission`. The exported getter keeps the prefix: `IsConnected() bool`. This reads naturally as a question and distinguishes booleans from other types.
+**Boolean struct fields:** Unexported boolean fields must use `is`/`has`/`can` prefix — `isConnected`, `hasPermission`, not bare `connected` or `permission`. The exported getter keeps the prefix: `IsConnected() bool`. This reads naturally as a question and distinguishes booleans from other types.
 
 **Error strings are fully lowercase — including acronyms.** Write `"invalid message id"` not `"invalid message ID"`, because error strings are often concatenated with other context (`fmt.Errorf("parsing token: %w", err)`) and mixed case looks wrong mid-sentence. Sentinel errors should include the package name as prefix: `errors.New("apiclient: not found")`.
 

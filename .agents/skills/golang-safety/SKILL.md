@@ -108,7 +108,7 @@ b := append(a[:len(a):len(a)], 4)
 
 ### Map concurrent access
 
-Maps MUST NOT be accessed concurrently — → see `samber/cc-skills-golang@golang-concurrency` for sync primitives.
+Maps must not be accessed concurrently — → see `samber/cc-skills-golang@golang-concurrency` for sync primitives.
 
 See **[Slice and Map Deep Dive](./references/slice-map-safety.md)** for range pitfalls, subslice memory retention, and `slices.Clone`/`maps.Clone`.
 

@@ -44,7 +44,7 @@ The `samber/cc-skills-golang@golang-popular-libraries` skill contains a curated 
 
 ## Key Rules
 
-- `go.sum` MUST be committed — it records cryptographic checksums of every dependency version, letting `go mod verify` detect supply-chain tampering. Without it, a compromised proxy could silently substitute malicious code
+- `go.sum` must be committed — it records cryptographic checksums of every dependency version, letting `go mod verify` detect supply-chain tampering. Without it, a compromised proxy could silently substitute malicious code
 - `govulncheck ./...` or `go tool govulncheck ./...` before every release — catches known CVEs in your dependency tree before they reach production
 - Maintenance status, license compatibility, and stdlib alternatives are important considerations before adding a dependency — every dependency increases attack surface, maintenance burden, and binary size
 - `go mod tidy` before every commit that changes dependencies — removes unused modules and adds missing ones, keeping go.mod honest

@@ -85,7 +85,7 @@ Go 1.27 raises the Darwin floor to macOS 13 (Ventura). `macos-latest`/`macos-14`
 
 Test flags:
 
-- `-race`: CI MUST run tests with the `-race` flag (catches data races — undefined behavior in Go)
+- `-race`: CI must run tests with the `-race` flag (catches data races — undefined behavior in Go)
 - `-shuffle=on`: Randomize test order to catch inter-test dependencies
 - `-coverprofile`: Generate coverage data
 - `git diff --exit-code`: Fails if `go mod tidy` changes anything
@@ -106,7 +106,7 @@ Use `-count=1` to disable test caching — cached results can hide flaky service
 
 ## Linting
 
-`golangci-lint` MUST be run in CI on every PR. `.github/workflows/lint.yml` — see [lint.yml](./assets/lint.yml)
+`golangci-lint` must be run in CI on every PR. `.github/workflows/lint.yml` — see [lint.yml](./assets/lint.yml)
 
 ### golangci-lint Configuration
 
@@ -118,7 +118,7 @@ Create `.golangci.yml` at the root of the project. See the `samber/cc-skills-gol
 
 `.github/workflows/security.yml` — see [security.yml](./assets/security.yml)
 
-CI MUST run `govulncheck` — it only reports vulnerabilities in code paths your project actually calls, unlike generic CVE scanners.
+CI must run `govulncheck` — it only reports vulnerabilities in code paths your project actually calls, unlike generic CVE scanners.
 
 - CodeQL results appear in the repository's Security tab.
 - Bearer is good at detecting sensitive data flow issues.
@@ -270,7 +270,7 @@ ln -s .agents .copilot
 | Caching integration test results | Use `-count=1` to disable caching |
 | `go mod tidy` not checked | Add `go mod tidy && git diff --exit-code` step |
 | Missing `fail-fast: false` | One Go version failing shouldn't cancel other jobs |
-| Not pinning action versions | GitHub Actions MUST use pinned major versions (e.g. `@vN`, not `@master`) |
+| Not pinning action versions | GitHub Actions must use pinned major versions (e.g. `@vN`, not `@master`) |
 | No `permissions` block | Follow least-privilege per job |
 | Ignoring govulncheck findings | Fix or suppress with justification |
 | No AI review in CI | Add Claude Code or Copilot review — catches logic, security, and architectural issues that static analysis misses |

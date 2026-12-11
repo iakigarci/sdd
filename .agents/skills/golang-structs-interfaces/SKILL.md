@@ -65,7 +65,7 @@ type ReadWriteCloser interface {
 
 Interfaces Belong to Consumers.
 
-Interfaces MUST be defined where consumed, not where implemented. This keeps the consumer in control of the contract and avoids importing a package just for its interface.
+Interfaces must be defined where consumed, not where implemented. This keeps the consumer in control of the contract and avoids importing a package just for its interface.
 
 ```go
 // package notification — defines only what it needs
@@ -137,7 +137,7 @@ func (r *Registry) Register(name string, item Item) {
 
 ## Avoid `any` / `interface{}` When a Specific Type Will Do
 
-Since Go 1.18+, MUST prefer generics over `any` for type-safe operations. Use `any` only at true boundaries where the type is genuinely unknown (e.g., JSON decoding, reflection):
+Since Go 1.18+, must prefer generics over `any` for type-safe operations. Use `any` only at true boundaries where the type is genuinely unknown (e.g., JSON decoding, reflection):
 
 ```go
 // Bad — loses type safety
@@ -160,7 +160,7 @@ func Contains[T comparable](slice []T, target T) bool { ... }
 | `Marshaler`   | `encoding/json` | `MarshalJSON() ([]byte, error)`       |
 | `Unmarshaler` | `encoding/json` | `UnmarshalJSON([]byte) error`         |
 
-Canonical method signatures MUST be honored — if your type has a `String()` method, it must match `fmt.Stringer`. Don't invent `ToString()` or `ReadData()`.
+Canonical method signatures must be honored — if your type has a `String()` method, it must match `fmt.Stringer`. Don't invent `ToString()` or `ReadData()`.
 
 ## Compile-Time Interface Check
 
@@ -174,7 +174,7 @@ This costs nothing at runtime. If `MyBuffer` ever stops satisfying `io.ReadWrite
 
 ## Type Assertions & Type Switches
 
-Type assertions MUST use the comma-ok form (`s, ok := val.(string)`) — the single-value form panics on a type mismatch instead of branching. Use a type switch to dispatch on the dynamic type, and an assertion to a small optional interface (`if f, ok := w.(Flusher); ok`) to exploit richer implementations without widening the declared parameter type.
+Type assertions must use the comma-ok form (`s, ok := val.(string)`) — the single-value form panics on a type mismatch instead of branching. Use a type switch to dispatch on the dynamic type, and an assertion to a small optional interface (`if f, ok := w.(Flusher); ok`) to exploit richer implementations without widening the declared parameter type.
 
 → See [Type Assertions & Type Switches](references/type-assertions.md) for type switch ordering, nil cases, and the optional-behavior pattern.
 
@@ -242,7 +242,7 @@ In tests, pass a mock or stub that satisfies `UserStore` — no real database ne
 
 ## Struct Field Tags
 
-Exported fields in serialized structs MUST have field tags — without one, the encoder falls back to the Go field name, so renaming a field silently changes the wire format:
+Exported fields in serialized structs must have field tags — without one, the encoder falls back to the Go field name, so renaming a field silently changes the wire format:
 
 ```go
 type Order struct {
@@ -264,7 +264,7 @@ type Order struct {
 | Receiver is a large struct | Method is a read-only accessor |
 | Consistency: if any method uses a pointer, all should | Map and function values (already reference types) |
 
-Receiver type MUST be consistent across all methods of a type — if one method uses a pointer receiver, all methods should.
+Receiver type must be consistent across all methods of a type — if one method uses a pointer receiver, all methods should.
 
 ## Preventing Struct Copies with `noCopy`
 
