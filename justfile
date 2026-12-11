@@ -25,6 +25,7 @@ script-tests:
     .agents/skills/implement/scripts/security-pass_test.sh
     .agents/skills/implement/scripts/model-assignment_test.sh
     .agents/skills/implement/scripts/workflow-tracks_test.sh
+    .agents/skills/implement-parallel/scripts/implement-parallel_test.sh
     scripts/check-branch-name_test.sh
     scripts/dedup-rules_test.sh
     scripts/enforced-rules_test.sh

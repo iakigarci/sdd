@@ -123,7 +123,7 @@ Production is broken.
 For 2–3 unblocked tickets that touch separate areas.
 
 1. `git switch main && git pull` in the main checkout.
-2. One terminal per ticket: `claude -w t<n>` (add `--tmux` for panes), then `/implement #<n>` in each.
+2. From one session: `/implement-parallel <n> <n> [<n>]`. It checks the labels and the areas, runs one agent per ticket in its own worktree, and reports each PR and the merge order. Or by hand, one terminal per ticket: `claude -w t<n>` (add `--tmux` for panes), then `/implement #<n>` in each.
 3. Merge in the order [workflow.md → Parallel tickets](docs/workflow.md#parallel-tickets) gives.
 
 ## What the guard rails do
@@ -138,6 +138,7 @@ You will see these; they are working as intended. Each one's rule and where it i
 | `/to-spec` | Turn the conversation into an issue |
 | `/to-tickets #<n>` | Break a big feature into child issues |
 | `/implement #<n>` | Ship one approved ticket |
+| `/implement-parallel <n> <n> [<n>]` | Ship 2–3 approved tickets in separate areas at once |
 | `/code-review <ref>` | Review any branch by hand; `/implement` already runs it |
 | `/diagnosing-bugs` | Bug with unknown cause, perf regression |
 | `/close-epic <n>` | All children of a parent are merged |
