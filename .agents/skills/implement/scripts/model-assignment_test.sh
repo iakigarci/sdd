@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks that each workflow step runs on the model docs/agents/models.md
 # assigns it: the session default, skill frontmatter pins, the "/model opus"
-# opener on multi-turn skills, and the forked Haiku PR writer.
+# opener on multi-turn skills, and the in-session PR writer.
 #   .agents/skills/implement/scripts/model-assignment_test.sh
 set -uo pipefail
 
@@ -14,8 +14,8 @@ fail=0
 multi_turn=(grill-with-docs diagnosing-bugs improve-codebase-architecture to-tickets)
 # ASSUMP-3: /implement and the skills it invokes mid-turn never pin a model,
 # so /model opus escalates the whole turn and nothing switches it back.
-unpinned=(implement tdd code-review)
-pinned=(handoff to-spec pr)
+unpinned=(implement tdd code-review pr)
+pinned=(handoff to-spec)
 # Skills whose model changed here: each points at the doc and is recorded
 # in VENDORED.md.
 changed=("${pinned[@]}" "${multi_turn[@]}" implement)
@@ -33,10 +33,10 @@ if [[ -f $doc ]]; then
   for row in \
     '\| Opus \|.*grill-with-docs.*to-tickets.*diagnosing-bugs.*improve-codebase-architecture.*spec review.*hotfix diagnosis' \
     '\| Opus/Sonnet \|.*to-spec' \
-    '\| Sonnet \|.*implement.*tdd.*standards review.*handoff.*hotfix fix' \
-    '\| Haiku \|.*PR body'; do
+    '\| Sonnet \|.*implement.*tdd.*standards review.*handoff.*hotfix fix'; do
     grep -qE -- "$row" "$doc" || { echo "✗ models.md: no table row /$row/"; fail=1; }
   done
+  grep -qE '^\| Haiku \|' "$doc" && { echo "✗ models.md: Haiku row left, but no step runs on Haiku"; fail=1; }
   grep -qE '`model:` frontmatter applies for the rest of the current turn only' "$doc" ||
     { echo "✗ models.md: no caveat that skill model: lasts one turn"; fail=1; }
 else
@@ -55,7 +55,6 @@ want_model() {
 }
 want_model handoff sonnet
 want_model to-spec inherit # ASSUMP-2: Opus/Sonnet means the session's model
-want_model pr haiku
 
 for skill in "${unpinned[@]}"; do
   want_model "$skill" ''
@@ -74,18 +73,20 @@ for skill in "${changed[@]}"; do
     { echo "✗ $skill: does not reference docs/agents/models.md"; fail=1; }
 done
 
-# 5. The PR body comes from a forked agent that gets its inputs as arguments
-# (the fork sees no conversation) and returns text instead of opening the PR.
+# 5. The PR body is written in the calling session, which already holds the
+# issue and evidence (a fork dropped its output, #57), and the skill returns
+# text instead of opening the PR.
 pr=$skills/pr/SKILL.md
-frontmatter "$pr" | grep -qx 'context: fork' || { echo "✗ pr: not context: fork"; fail=1; }
-grep -qF '$ARGUMENTS' "$pr" || { echo "✗ pr: does not read \$ARGUMENTS"; fail=1; }
+frontmatter "$pr" | grep -qE '^(context|agent):' && { echo "✗ pr: forks (context:/agent: in frontmatter)"; fail=1; }
+grep -qF '$ARGUMENTS' "$pr" && { echo "✗ pr: reads \$ARGUMENTS, but it runs in the session"; fail=1; }
+grep -qF 'runs in the calling session' "$pr" || { echo "✗ pr: does not say it runs in the calling session"; fail=1; }
 grep -qiE 'return.*(title|body).*text' "$pr" || { echo "✗ pr: does not say it returns text"; fail=1; }
-grep -qF 'do not create, edit or comment on the PR yourself' "$pr" ||
-  { echo "✗ pr: does not forbid the fork from touching the PR"; fail=1; }
+grep -qF 'do not create, edit or comment on the PR from this skill' "$pr" ||
+  { echo "✗ pr: does not forbid the skill from touching the PR"; fail=1; }
 grep -qE '`gh pr create` with the title and body the `pr` skill returns' "$skills/implement/SKILL.md" ||
   { echo "✗ implement: does not open the PR itself from the pr skill's text"; fail=1; }
-grep -qE 'pr` skill.*issue.*evidence.*arguments' "$skills/implement/SKILL.md" ||
-  { echo "✗ implement: does not pass the issue and evidence to the pr skill"; fail=1; }
+grep -qE '`pr` skill.*(fork|arguments)' "$skills/implement/SKILL.md" &&
+  { echo "✗ implement: still passes arguments to a pr fork"; fail=1; }
 
 # 6. /implement names when to escalate to Opus.
 escalate=$(grep -E '^\*\*Escalate\*\*.*`/model opus`' "$skills/implement/SKILL.md")
